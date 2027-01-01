@@ -11,8 +11,9 @@ const props = defineProps(['account']);
 
 const account = computed(() => props.account);
 
-const heightFeet = computed(() => Math.floor((props.account?.height ?? 177.8) / 2.54 / 12) ?? 5);
-const heightInches = computed(() => Math.round((props.account?.height ?? 177.8) / 2.54 % 12) ?? 10);
+const totalInches = computed(() => Math.round((props.account?.height ?? 177.8) / 2.54));
+const heightFeet = computed(() => Math.floor(totalInches.value / 12));
+const heightInches = computed(() => totalInches.value % 12);
 const displayActivity = computed(() => {
   return {
     1: "Basal Metabolic Rate",
@@ -36,8 +37,8 @@ const form = useForm({
   gender: account.value?.gender || 'Male',
   weight: account.value?.weight || 160,
   height: account.value?.height || 177.8,
-  heightFeet: heightFeet.value || 5,
-  heightInches: heightInches.value || 10,
+  heightFeet: heightFeet.value ?? 5,
+  heightInches: heightInches.value ?? 10,
   age: account.value?.age || 25,
   activity: account.value?.activity || '1.55',
   timezone: account.value?.timezone || timezone,

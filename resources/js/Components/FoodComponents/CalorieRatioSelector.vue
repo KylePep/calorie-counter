@@ -86,7 +86,7 @@ function updateAccountRatios(ranges) {
         {{ props.account.goal }}
       </p>
       <p>
-        BMR:
+        TDEE:
         {{ props.calorieDay.bmr }}
       </p>
     </div>

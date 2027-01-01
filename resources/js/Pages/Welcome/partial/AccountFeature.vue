@@ -31,7 +31,7 @@
         Goals
       </h4>
       <p class="text-neutral-text text-sm">
-        Take advantage of the BMR calculator using the Mifflin-St Jeor formula, or set your own
+        Take advantage of the TDEE calculator (Mifflin-St Jeor BMR × your activity level), or set your own
         calorie goal.
       </p>
     </div>

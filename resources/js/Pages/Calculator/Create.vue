@@ -30,7 +30,7 @@ const props = defineProps(['canLogin', 'canRegister', 'account']);
 
           <CollapsableFolder :state="false">
             <template #title>
-              BMR Definition
+              BMR &amp; TDEE Definitions
             </template>
 
             <template #content>
@@ -39,6 +39,13 @@ const props = defineProps(['canLogin', 'canRegister', 'account']);
                 life-sustaining function. Commonly also termed as Resting Metabolic Rate (RMR), which is the calories
                 burned if you stayed in bed all day. In either case, many utilize the basal metabolic rate formula to
                 calculate their body’s metabolism rate.
+              </p>
+              <p class="text-xs mb-2">
+                Your Total Daily Energy Expenditure (TDEE) is your BMR multiplied by your activity level: the calories
+                you actually burn in a typical day. This calculator estimates BMR with the Mifflin-St Jeor equation,
+                then applies your activity level to find your TDEE. Weight-loss goals subtract a fixed daily deficit
+                (about 3,500 calories per pound), and options that would go below 1,200 calories (women) or
+                1,500 calories (men) are not offered.
               </p>
               <p class="text-xs">
                 "Basal Metabolic Rate Calculator" Garnet Health, 1 Jul. 2016, <br>

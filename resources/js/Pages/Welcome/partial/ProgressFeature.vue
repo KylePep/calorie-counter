@@ -61,7 +61,7 @@ const getAnimationClass = (item) => {
         </div>
 
         <div class="mt-4 px-2">
-          <p class="text-neutral-text text-center text-xl font-bold">Goal:1600, BMR: 1800</p>
+          <p class="text-neutral-text text-center text-xl font-bold">Goal:1600, TDEE: 1800</p>
           <div
             class="grid grid-cols-10 gap-1 text-transparent sm:text-neutral px-1.5 py-0.5 rounded ring-1 ring-main ring-inset border-2  border border-light drop-shadow-xl bg-gradient-to-b from-main via-light to-light">
             <div v-for="index in 20" :key="index" class="flex flex-col justify-center items-center h-10 sm:h-14 border"

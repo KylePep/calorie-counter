@@ -35,7 +35,7 @@ const formattedDate = () => {
           <h2 class="text-center">Calories: {{ calorieDay.count }}</h2>
           <div class="flex justify-center space-x-2">
             <h3>Goal: {{ calorieDay.goal }}</h3>
-            <h4>BMR: {{ calorieDay.bmr }}</h4>
+            <h4>TDEE: {{ calorieDay.bmr }}</h4>
           </div>
         </div>
         <div class="order-2 sm:order-3 flex justify-end items-center">

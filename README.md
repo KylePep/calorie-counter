@@ -6,13 +6,13 @@
 
 > Hosted on a free tier. If the app has been idle, the first page load can take up to a minute while the server wakes up.
 
-CalorieCounter helps you set a daily calorie goal and hit it. It calculates your basal metabolic rate (BMR), searches the USDA FoodData Central database or scans a product barcode, and logs what you eat against your goal. It also suggests foods that fit each meal of the day.
+CalorieCounter helps you set a daily calorie goal and hit it. It estimates your total daily energy expenditure (TDEE), searches the USDA FoodData Central database or scans a product barcode, and logs what you eat against your goal. It also suggests foods that fit each meal of the day.
 
 ---
 
 ## Features
 
-- **Goal setting from real formulas.** A BMR calculator based on the Mifflin-St Jeor equation, adjusted for activity level and a weight-loss or weight-gain modifier. You can also set your own goal.
+- **Goal setting from real formulas.** A TDEE calculator: BMR from the Mifflin-St Jeor equation, multiplied by activity level. Weight-loss goals use fixed daily deficits (−250, −500 and −1000 kcal for 0.5, 1 and 2 lb a week), and any option below a safe minimum (1,200 kcal for women, 1,500 for men) is hidden. You can still enter your own goal.
 - **USDA food search.** Search USDA FoodData Central by name, look up a food by ID, or **scan a product barcode** with the phone camera to find it by UPC.
 - **Custom foods with photos.** Create your own foods with full nutrient info. Photos are cropped in the browser, then uploaded to Google Cloud Storage.
 - **Daily tracking with visual feedback.** Each day's intake is drawn as a grid of 100-calorie squares, and the squares inside your goal range are highlighted. You can see at a glance how much room one food takes up.

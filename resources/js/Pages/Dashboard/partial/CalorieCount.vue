@@ -26,7 +26,7 @@ const props = defineProps(['account', 'calorieDay']);
         {{ props.account.goal }}
       </p>
       <p>
-        BMR:
+        TDEE:
         {{ props.calorieDay.bmr }}
       </p>
     </div>

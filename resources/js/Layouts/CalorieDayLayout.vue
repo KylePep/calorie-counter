@@ -65,7 +65,7 @@ const closeModal = () => {
           {{ goal }}
         </p>
         <p>
-          BMR:
+          TDEE:
           {{ bmr }}
         </p>
       </div>

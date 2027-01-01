@@ -123,7 +123,7 @@ function macroClass(index) {
         </div>
 
         <div class="font-bold">
-          BMR:
+          TDEE:
           <span class="font-normal">{{ account.bmr }}cal</span>
         </div>
       </div>

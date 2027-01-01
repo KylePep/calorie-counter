@@ -21,8 +21,10 @@ const canSetGoal = ref(false);
 const gender = computed(() => props.account?.gender ?? 'Male');
 const weight = computed(() => props.account?.weight ?? 160);
 const height = computed(() => props.account?.height ?? 177.8)
-const heightFeet = computed(() => Math.round((props.account?.height ?? 177.8) / 2.54 / 12) ?? 5);
-const heightInches = computed(() => Math.round((props.account?.height ?? 177.8) / 2.54 % 12) ?? 10);
+// Round to whole inches first, then split, so 5'10" (70in) stays 5'10" instead of rounding up to 6'10"
+const totalInches = computed(() => Math.round((props.account?.height ?? 177.8) / 2.54));
+const heightFeet = computed(() => Math.floor(totalInches.value / 12));
+const heightInches = computed(() => totalInches.value % 12);
 const age = computed(() => props.account?.age ?? 25);
 const activity = computed(() => props.account?.activity ?? '1.55');
 const bmr = computed(() => props.account?.bmr ?? 2000);
@@ -63,13 +65,48 @@ const calculateResult = () => {
   form.bmr = activityResult
 
   result.value = activityResult
+  result.gender = form.gender
+
+  // A recalculation can make the selected option unsafe; if so, make the user pick again
+  if (selectedDeficit.value !== null && !visibleGoalOptions.value.some(o => o.deficit === selectedDeficit.value)) {
+    selectedDeficit.value = null
+    canSetGoal.value = false
+  }
 }
+
+// ~3,500 kcal per lb of body fat, so a daily deficit of 250 / 500 / 1000 kcal ≈ 0.5 / 1 / 2 lb per week
+const goalOptions = [
+  { deficit: 0, label: 'Maintain Weight' },
+  { deficit: 250, label: 'Mild Weight Loss · 0.5 lb/week' },
+  { deficit: 500, label: 'Weight Loss · 1 lb/week' },
+  { deficit: 1000, label: 'Extreme Weight Loss · 2 lb/week' },
+];
+
+// Common lower bounds for an unsupervised low-calorie diet (MedlinePlus: women 1,200+, men 1,500+).
+// Deficits that would put the goal below this are hidden; a goal can still be entered manually on the account page.
+const SAFE_MINIMUM = { Female: 1200, Male: 1500 };
+
+const visibleGoalOptions = computed(() => {
+  const minimum = SAFE_MINIMUM[result.gender] ?? SAFE_MINIMUM.Male;
+  return goalOptions.filter(o => o.deficit === 0 || result.value - o.deficit >= minimum);
+});
+
+const selectedDeficit = ref(null);
+
+const selectGoal = (deficit) => {
+  selectedDeficit.value = deficit;
+  canSetGoal.value = true;
+};
+
+const selectedGoal = computed(() => result.value - (selectedDeficit.value ?? 0));
 
 const createOrUpdateAccount = () => {
 
   form.transform((data) => ({
     ...data,
-    goal: Math.round(data.bmr * (data.goalModifier * .01))
+    goal: selectedGoal.value,
+    // goalModifier stays a percentage of TDEE, which the account page uses when the TDEE is edited
+    goalModifier: Math.round((selectedGoal.value / data.bmr) * 100)
   }))
     .post(route('account.store'), {
       onSuccess: () => {
@@ -92,7 +129,7 @@ const createOrUpdateAccount = () => {
     <form @submit.prevent="createOrUpdateAccount" id="calorie" class="text-center mb-4">
       <div class="space-y-2 ">
         <div>
-          <h2 class="text-2xl font-semibold leading-7 text-dark-text mb-2">Calculate your basal metabolic rate (BMR)
+          <h2 class="text-2xl font-semibold leading-7 text-dark-text mb-2">Calculate your total daily energy expenditure (TDEE)
           </h2>
         </div>
 
@@ -187,40 +224,16 @@ const createOrUpdateAccount = () => {
 
                   <h3
                     class="absolute flex items-center justify-center w-full min-h-8 h-full bg-light text-dark-text text-xl font-bold">
-                    BMR: {{ Math.round(result.value) }} Calories
+                    TDEE: {{ Math.round(result.value) }} Calories
                   </h3>
                 </div>
 
-                <button type="button"
+                <button v-for="option in visibleGoalOptions" :key="option.deficit" type="button"
                   class="flex justify-between items-center hover:bg-neutral hover:text-light-text text-sm rounded px-4 duration-300"
-                  :class="form.goalModifier == 100 ? 'border-2 border-neutral bg-light' : 'border-2 border-light'"
-                  @click="form.goalModifier = 100, canSetGoal = true" value=100>
-                  <span class="font-bold">{{ Math.round(result.value) }}</span>
-                  Maintain Weight - 100%
-                </button>
-
-                <button type="button"
-                  class="flex justify-between items-center hover:bg-neutral hover:text-light-text text-sm rounded px-4 duration-300"
-                  :class="form.goalModifier == 90 ? 'border-2 border-neutral bg-light' : 'border-2 border-light'"
-                  @click="form.goalModifier = 90, canSetGoal = true" value=90>
-                  <span class="font-bold">{{ Math.round(result.value * .9) }}</span>
-                  Mild Weight Loss 0.5lb/week - 90%
-                </button>
-
-                <button type="button"
-                  class="flex justify-between items-center hover:bg-neutral hover:text-light-text text-sm rounded px-4 duration-300"
-                  :class="form.goalModifier == 80 ? 'border-2 border-neutral bg-light' : 'border-2 border-light'"
-                  @click="form.goalModifier = 80, canSetGoal = true" value=80>
-                  <span class="font-bold">{{ Math.round(result.value * .8) }}</span>
-                  Weight Loss 1lb/week - 80%
-                </button>
-
-                <button type="button"
-                  class="flex justify-between items-center hover:bg-neutral hover:text-light-text text-sm rounded px-4 duration-300"
-                  :class="form.goalModifier == 61 ? 'border-2 border-neutral bg-light' : 'border-2 border-light'"
-                  @click="form.goalModifier = 61, canSetGoal = true" value=61>
-                  <span class="font-bold">{{ Math.round(result.value * .61) }}</span>
-                  Extreme Weight Loss 2lb/week - 61%
+                  :class="selectedDeficit === option.deficit ? 'border-2 border-neutral bg-light' : 'border-2 border-light'"
+                  @click="selectGoal(option.deficit)">
+                  <span class="font-bold">{{ Math.round(result.value - option.deficit) }}</span>
+                  {{ option.label }}{{ option.deficit ? ` (−${option.deficit})` : '' }}
                 </button>
 
               </section>
@@ -248,7 +261,7 @@ const createOrUpdateAccount = () => {
         leave-active-class="ease-in duration-200" leave-from-class="opacity-100" leave-to-class="opacity-0">
         <section v-if="result.value && canSetGoal"
           class="absolute flex justify-center items-center w-full bg-light text-2xl sm:text-4xl font-bold text-dark-text h-10 sm:h-20 px-4 ">
-          Calorie Goal: {{ Math.round(result.value * (form.goalModifier * .01)) }}
+          Calorie Goal: {{ Math.round(selectedGoal) }}
         </section>
       </Transition>
     </div>

@@ -127,7 +127,7 @@ function transparencyClass(color, index) {
 
     <div v-if="tooHigh.length" class="space-y-2 px-2">
       <h5 class="text-dark-text font-semibold py-1">
-        Higher than your BMR - {{ account.bmr }}
+        Higher than your TDEE - {{ account.bmr }}
       </h5>
 
       <div class="grid grid-cols-3 lg:grid-cols-5 gap-2">
