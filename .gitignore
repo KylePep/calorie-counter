@@ -20,3 +20,5 @@ yarn-error.log
 /.vscode
 /.zed
 /google-credentials-heroku.json
+.neon
+.env.render
