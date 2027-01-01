@@ -69,7 +69,7 @@ class FoodItemController extends Controller
 
         if (!empty($count)) {
             $foodItemsQuery->whereRaw('ABS(calories - ?) < ?', [
-                $count,
+                (int) round((float) $count),
                 100, // Threshold to determine "close to count"
             ]);
         }
@@ -99,7 +99,7 @@ class FoodItemController extends Controller
                         ->where('user_id', '!=', $user->id)
                         ->where('foodCategory', $category)
                         ->whereRaw('ABS(calories - ?) < ?', [
-                            $goal * $rangePercentage,
+                            (int) round($goal * $rangePercentage),
                             100, // Threshold to determine "close to goal"
                         ])
                         ->get();
