@@ -11,7 +11,7 @@ class FoodUsdaController extends Controller
     //Returns a specif food item from the usda database by fdcId
     public function getById($id)
     {
-        $apiKey = env('FOOD_DATA_API_KEY');
+        $apiKey = config('services.usda.key');
         $url = "https://api.nal.usda.gov/fdc/v1/food/{$id}?api_key={$apiKey}";
 
         $response = Http::get($url);
@@ -30,7 +30,7 @@ class FoodUsdaController extends Controller
     //Returns a specif food item from the usda database by upc
     public function getByUpc($upc)
     {
-        $apiKey = env('FOOD_DATA_API_KEY');
+        $apiKey = config('services.usda.key');
         $url = "https://api.nal.usda.gov/fdc/v1/foods/search?query={$upc}&api_key={$apiKey}";
 
         $response = Http::get($url);
@@ -62,7 +62,7 @@ class FoodUsdaController extends Controller
     public function searchByQuery(Request $request)
     {
 
-        $apiKey = env('FOOD_DATA_API_KEY');
+        $apiKey = config('services.usda.key');
 
         $query = $request->input('query');
         $pageNumber = $request->input('pageNumber',1);
